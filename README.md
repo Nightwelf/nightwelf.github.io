@@ -41,13 +41,14 @@
 ### Личные проекты
 
 - [Dropoly](https://nightwelf.github.io/dropoly/index.html) — мобильная головоломка в жанре number merge drop (Google Play, RuStore)
+- [Оживилка](https://nightwelf.github.io/livink/) (готовится к публикации) — детский рисунок человечка оживает на экране: Flutter, OpenCV, ядро анимации на Rust, полностью офлайн
 - [Вахтёр](https://nightwelf.github.io/vakhter/) (закрытый тест) — блокировщик спам-звонков для Android на Kotlin, работает без интернета
 - [Fonic](https://nightwelf.github.io/fonic/) (закрытый тест) — диктофон для Android с офлайн-распознаванием речи
 - [Kept](https://nightwelf.github.io/kept/) — воспоминания из фото на телефоне, весь анализ на устройстве (RuStore)
 
 ### Технологии
 
-- **Flutter и Android:** Flutter, Dart, BLoC, provider, RxDart, freezed, get_it, go_router, auto_route, Drift, SQLite, flutter_quill, Flutter Web, Flutter Desktop, Kotlin, Jetpack Compose, Hilt, Room
+- **Flutter и Android:** Flutter, Dart, BLoC, provider, RxDart, freezed, get_it, go_router, auto_route, Drift, SQLite, flutter_quill, Flutter Web, Flutter Desktop, Kotlin, Jetpack Compose, Hilt, Room, Rust, flutter_rust_bridge, dart:ffi, OpenCV
 - **Связь и данные:** WebRTC, SIP, LiveKit, Jitsi, Asterisk, Centrifugo, Matrix, GraphQL, Dio, Firebase
 - **Backend и инфраструктура:** Node.js, Go, C#, MySQL, MSSQL, Redis, Docker, Linux
 - **Web, дизайн, AI:** Vue.js, Vuetify, Leaflet, Figma, Git, Claude Code, Cursor
@@ -59,6 +60,7 @@
 ### Август 2026 - н.в. — Flutter / Android Developer (самостоятельно), собственные проекты
 
 - Dropoly — головоломка на Flutter, опубликована в Google Play и RuStore
+- Оживилка — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; готовится к публикации
 - Вахтёр — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет
 - Fonic — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; в закрытом тесте
 - Kept — подборки воспоминаний из галереи без облака: ML Kit, группировка лиц на устройстве, фоновая индексация на зарядке; опубликовано в RuStore
@@ -121,6 +123,18 @@
 - Ежедневный челлендж на общем сиде: одинаковая последовательность плиток для всех игроков
 - Прокачка: монеты и опыт открывают скины плиток, аватары, темы интерфейса; система достижений за каскады
 - Полностью офлайн, без аккаунтов — прогресс, монеты и рекорды хранятся на устройстве
+
+### Оживилка — детский рисунок оживает на экране (готовится к публикации)
+
+[Сайт проекта](https://nightwelf.github.io/livink/)
+
+- Ребёнок рисует человечка на бумаге и фотографирует — через минуту герой машет, танцует, прыгает; 9 движений, фоны, своё фото фоном
+- Компьютерное зрение на OpenCV в изоляте: поиск и выравнивание листа, маска героя с ручными правками (замыкание контура, мазки, разрезы)
+- Ядро анимации на Rust: упрощение контура, триангуляция Делоне (constrained — с учётом разрезов), веса скиннинга по геодезическому расстоянию, LBS, обратная кинематика, пружинная физика
+- Цикл кадра без аллокаций: поза и вершины в нативной памяти, leaf-вызов `dart:ffi` пишет позиции прямо в буфер рендера; `Canvas.drawVertices`, кадр ≤ 6 мс на 6 героях (Pixel 7 Pro)
+- Интерактив: героя можно тянуть за руку, щекотать и трясти телефоном; рисунок без рук и ног оживает «желе»
+- Запись своих движений с камеры через ML Kit Pose: на диск попадают только углы костей, видео не сохраняется
+- Полностью офлайн, без аккаунтов, рекламы и аналитики; BLoC, Drift, фичи и пайплайн разнесены по 7 собственным пакетам
 
 ### Вахтёр — блокировщик спам-звонков для Android (закрытый тест)
 
