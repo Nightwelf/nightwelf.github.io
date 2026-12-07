@@ -450,14 +450,9 @@
     border-color: var(--ink-3);
     box-shadow: 0 32px 64px -32px color-mix(in srgb, var(--ink) 35%, transparent);
   }
-  .app-fonic { grid-column: span 7; }
-  .app-kept { grid-column: span 5; }
-  .app-dropoly, .app-livink { grid-column: span 12; flex-direction: row-reverse; }
-  .app-vakhter { grid-column: span 12; flex-direction: row; }
-  .app-dropoly .viz, .app-livink .viz, .app-vakhter .viz { flex: 1 1 50%; height: auto; border-bottom: 0; min-height: 300px; }
-  .app-dropoly .viz, .app-livink .viz { border-left: 1px solid var(--line); }
-  .app-vakhter .viz { border-right: 1px solid var(--line); }
-  .app-dropoly .app-body, .app-livink .app-body, .app-vakhter .app-body { flex: 1 1 50%; justify-content: center; }
+  /* ряды чередуются: широкая+узкая, узкая+широкая, широкая+узкая */
+  .app-fonic, .app-shepot, .app-livink { grid-column: span 7; }
+  .app-kept, .app-vakhter, .app-dropoly { grid-column: span 5; }
 
   .viz { position: relative; height: 260px; overflow: hidden; border-bottom: 1px solid var(--line); }
   .app-body { display: flex; flex-direction: column; padding: 28px; flex: 1; }
@@ -604,19 +599,19 @@
   }
 
   /* Вахтёр */
-  .viz-vakhter { background: linear-gradient(160deg, #e1f1e6, #c8e3d2); display: grid; place-items: center; padding: 28px; }
+  .viz-vakhter { background: linear-gradient(160deg, #e1f1e6, #c8e3d2); display: grid; place-items: center; padding: 18px 28px; }
   :root[data-theme="dark"] .viz-vakhter { background: linear-gradient(160deg, #14271c, #1b3526); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .viz-vakhter { background: linear-gradient(160deg, #14271c, #1b3526); }
   }
-  .calls { width: min(360px, 100%); margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .calls { width: min(360px, 100%); margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
   .app .call::before { content: none; }
   .app .call {
     margin: 0;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 12px 10px 14px;
+    padding: 8px 12px 8px 14px;
     border-radius: 14px;
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .4);
@@ -635,6 +630,24 @@
     10%, 85% { transform: translateY(0); opacity: 1; }
     100% { transform: translateY(0); opacity: 0; }
   }
+
+  /* Shepot */
+  .viz-shepot { background: linear-gradient(160deg, #e6e9f7, #cfd6f0); display: grid; place-items: center; padding: 28px; }
+  :root[data-theme="dark"] .viz-shepot { background: linear-gradient(160deg, #161a2e, #20263f); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .viz-shepot { background: linear-gradient(160deg, #161a2e, #20263f); }
+  }
+  .kb { width: min(360px, 100%); padding: 12px; border-radius: 18px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .4); }
+  .kb-text { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 5%, transparent); font-size: 0.85rem; }
+  .kb-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: currentColor; animation: kbCaret 1s steps(1) infinite; }
+  @keyframes kbCaret { 50% { opacity: 0; } }
+  .kb-chips { display: flex; justify-content: space-around; margin-bottom: 8px; font-size: 0.8rem; color: var(--ink-2); }
+  .kb-chips span { padding: 3px 10px; border-radius: 999px; }
+  .kb-chips .on { background: color-mix(in srgb, #3d5aa8 18%, transparent); color: color-mix(in srgb, #3d5aa8 72%, var(--ink)); font-weight: 600; animation: kbChip 3s var(--ease) infinite; }
+  @keyframes kbChip { 0%, 60%, 100% { transform: scale(1); } 70% { transform: scale(1.08); } }
+  .kb-keys div { display: flex; justify-content: center; gap: 3px; margin-top: 4px; }
+  .kb-keys span { flex: 0 1 calc((100% - 30px) / 11); padding: 5px 0; border-radius: 5px; text-align: center; font-size: 0.7rem; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .kb-keys .space { flex-basis: 50%; }
 
   /* Оживилка */
   .viz-livink {
@@ -657,11 +670,11 @@
   @keyframes bob { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-4px) scaleY(1.02); } }
 
   /* Dropoly */
-  .viz-dropoly { background: var(--panel); display: grid; place-items: center; padding: 28px; }
+  .viz-dropoly { background: var(--panel); display: grid; place-items: center; padding: 16px; }
   .board {
     display: grid;
-    grid-template-columns: repeat(5, 46px);
-    grid-template-rows: repeat(5, 46px);
+    grid-template-columns: repeat(5, 36px);
+    grid-template-rows: repeat(5, 36px);
     gap: 6px;
     padding: 8px;
     border-radius: 16px;
@@ -673,7 +686,7 @@
     position: absolute;
     inset: 8px;
     background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 46px, transparent 46px 52px);
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 36px, transparent 36px 42px);
     border-radius: 8px;
   }
   .tile {
@@ -774,7 +787,12 @@
   .pkg-links a:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ---------- Stack ---------- */
-  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .stack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  /* основной стек — крупная карточка слева, остальные группы заполняют правую половину */
+  .stack-main { grid-column: span 2; grid-row: span 2; }
+  .stack-wide { grid-column: span 2; }
+  .stack-main h3 + .tags + h3 { margin-top: 28px; }
+  .stack-card.stack-main .tags li { font-size: 0.9rem; padding: 8px 16px; }
   .stack-card {
     padding: 24px;
     border: 1px solid var(--line);
@@ -901,14 +919,16 @@
     .hero-grid { grid-template-columns: 1fr; }
     .portrait { max-width: 420px; }
     .wave-card { left: auto; right: -12px; }
-    .app-fonic, .app-kept { grid-column: span 12; }
-    .app-dropoly, .app-livink, .app-vakhter { flex-direction: column; }
-    .app-dropoly .viz, .app-livink .viz, .app-vakhter .viz { border-left: 0; border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; height: 320px; }
+    .app { grid-column: span 12; }
     .about { grid-template-columns: 1fr; }
     .pkg { grid-template-columns: 40px 1fr; }
     .pkg p, .pkg-links { grid-column: 2; }
+    .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack-main { grid-row: auto; }
   }
   @media (max-width: 640px) {
+    .stack-grid { grid-template-columns: 1fr; }
+    .stack-main, .stack-wide { grid-column: auto; grid-row: auto; }
     body { font-size: 16px; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stats li { padding: 20px 12px 20px 0; }
@@ -922,8 +942,6 @@
     .job .when span { display: inline; }
     .job .when .dur { margin-left: 8px; }
     .app-body { padding: 22px; }
-    .board { grid-template-columns: repeat(5, 38px); grid-template-rows: repeat(5, 38px); }
-    .board::before { background: repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 38px, transparent 38px 44px); }
     .combo { right: -6px; }
     .facts div { grid-template-columns: 1fr; gap: 4px; }
     .logo .full { display: none; }
@@ -1083,9 +1101,10 @@
             <p class="title" data-en="Flutter / Android Developer (independent)">Flutter / Android Developer (самостоятельно)</p>
             <ul>
               <li data-en="&lt;a href=&quot;#apps&quot;&gt;Dropoly&lt;/a&gt; — a Flutter puzzle game, published on Google Play and RuStore"><a href="#apps">Dropoly</a> — головоломка на Flutter, опубликована в Google Play и RuStore</li>
-              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Ozhivilka&lt;/a&gt; — a child's drawing comes alive on screen: OpenCV in an isolate cuts the figure out of a photo, triangulation and skinning in a Rust core (flutter_rust_bridge plus an allocation-free dart:ffi leaf call per frame), Canvas.drawVertices rendering, moves mirrored from the camera via ML Kit Pose; preparing for release"><a href="#apps">Оживилка</a> — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; готовится к публикации</li>
-              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Vakhter&lt;/a&gt; — a spam call blocker in native Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; works without internet access"><a href="#apps">Вахтёр</a> — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет</li>
-              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Fonic&lt;/a&gt; — an offline voice recorder with on-device speech recognition: whisper.cpp in an isolate, recording in a foreground service, FTS5 full-text search; in closed testing"><a href="#apps">Fonic</a> — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; в закрытом тесте</li>
+              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Ozhivilka&lt;/a&gt; — a child's drawing comes alive on screen: OpenCV in an isolate cuts the figure out of a photo, triangulation and skinning in a Rust core (flutter_rust_bridge plus an allocation-free dart:ffi leaf call per frame), Canvas.drawVertices rendering, moves mirrored from the camera via ML Kit Pose; in closed testing"><a href="#apps">Оживилка</a> — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; в закрытом тесте</li>
+              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Vakhter&lt;/a&gt; — a spam call blocker in native Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; works without internet access; in closed testing"><a href="#apps">Вахтёр</a> — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет; в закрытом тесте</li>
+              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Shepot&lt;/a&gt; — an AI keyboard in native Kotlin: my own language model (24M parameters, int8) trained in PyTorch and running on the phone via JNI/NEON, swipe typing; no internet access; in closed testing"><a href="#apps">Shepot</a> — AI-клавиатура на нативном Kotlin: собственная языковая модель (24 млн параметров, int8) обучена на PyTorch и работает на телефоне через JNI/NEON, ввод скольжением; без доступа в интернет; в закрытом тесте</li>
+              <li data-en="&lt;a href=&quot;#apps&quot;&gt;Fonic&lt;/a&gt; — an offline voice recorder with on-device speech recognition: whisper.cpp in an isolate, recording in a foreground service, FTS5 full-text search; published on RuStore"><a href="#apps">Fonic</a> — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; опубликован в RuStore</li>
               <li data-en="&lt;a href=&quot;#apps&quot;&gt;Kept&lt;/a&gt; — memories from your gallery without the cloud: ML Kit, on-device face grouping, background indexing while charging; published on RuStore"><a href="#apps">Kept</a> — подборки воспоминаний из галереи без облака: ML Kit, группировка лиц на устройстве, фоновая индексация на зарядке; опубликовано в RuStore</li>
             </ul>
           </div>
@@ -1190,7 +1209,7 @@
             </div>
           </div>
           <div class="app-body">
-            <span class="mono" data-en="Android · whisper.cpp · closed testing">Android · whisper.cpp · закрытый тест</span>
+            <span class="mono" data-en="RuStore · whisper.cpp · offline">RuStore · whisper.cpp · офлайн</span>
             <h3><a href="https://nightwelf.github.io/fonic/" target="_blank" rel="noopener">Fonic</a></h3>
             <p class="desc" data-en="A voice recorder with on-device speech recognition: recording, transcription and search work in airplane mode.">Диктофон с распознаванием речи прямо на устройстве: запись, расшифровка и поиск работают в самолётном режиме.</p>
             <ul>
@@ -1220,33 +1239,6 @@
           </div>
         </article>
 
-        <article class="app app-livink" data-reveal>
-          <div class="viz viz-livink" aria-hidden="true">
-            <svg class="puppet" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-              <g class="body">
-                <circle cx="100" cy="50" r="26"/>
-                <path d="M90 46h.1M110 46h.1M90 60q10 8 20 0"/>
-                <path d="M100 76v70M100 146l-22 52M100 146l22 52"/>
-                <path class="arm-l" d="M82 92l-34 30"/>
-                <path class="arm-r" d="M118 92l34 30"/>
-                <path d="M82 92h36"/>
-                <circle class="joint" stroke="none" cx="82" cy="92" r="5"/><circle class="joint" stroke="none" cx="118" cy="92" r="5"/><circle class="joint" stroke="none" cx="100" cy="146" r="5"/>
-              </g>
-            </svg>
-          </div>
-          <div class="app-body">
-            <span class="mono" data-en="Flutter · Rust · OpenCV · preparing for release">Flutter · Rust · OpenCV · готовится к публикации</span>
-            <h3><a href="https://nightwelf.github.io/livink/" target="_blank" rel="noopener" data-en="Ozhivilka">Оживилка</a></h3>
-            <p class="desc" data-en="A child draws a stick figure on paper, takes a photo — and a minute later it waves, dances and repeats moves in front of the camera. Fully offline: drawings and camera frames never leave the phone.">Ребёнок рисует человечка на бумаге, фотографирует — и через минуту герой машет, танцует и повторяет движения перед камерой. Полностью офлайн: рисунки и кадры камеры не покидают телефон.</p>
-            <ul>
-              <li data-en="OpenCV in an isolate: finds the sheet, straightens it, cuts out the figure">OpenCV в изоляте: находит лист, выравнивает его и вырезает героя</li>
-              <li data-en="Rust core: Delaunay triangulation, skinning weights, IK, spring physics; allocation-free frame via a dart:ffi leaf call">Rust-ядро: триангуляция Делоне, веса скиннинга, IK, пружинная физика; кадр без аллокаций через leaf-вызов dart:ffi</li>
-              <li data-en="Canvas.drawVertices, ≤ 6 ms per frame with 6 figures; your own moves recorded via ML Kit Pose">Canvas.drawVertices, кадр ≤ 6 мс на 6 героях; запись своих движений через ML Kit Pose</li>
-            </ul>
-            <span class="app-link" data-href="nightwelf.github.io/livink"><span data-en="Project site">Сайт проекта</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-          </div>
-        </article>
-
         <article class="app app-vakhter" data-reveal>
           <div class="viz viz-vakhter" aria-hidden="true">
             <ul class="calls">
@@ -1269,7 +1261,55 @@
           </div>
         </article>
 
-        <article class="app app-dropoly" data-reveal>
+        <article class="app app-shepot" data-reveal style="--d:100ms">
+          <div class="viz viz-shepot" aria-hidden="true">
+            <div class="kb">
+              <p class="kb-text"><span data-en="See you tomorrow by the">Встретимся завтра у</span><i class="kb-caret"></i></p>
+              <div class="kb-chips"><span data-en="office">офиса</span><span class="on" data-en="metro">метро</span><span data-en="café">кафе</span></div>
+              <div class="kb-keys"><div><span>й</span><span>ц</span><span>у</span><span>к</span><span>е</span><span>н</span><span>г</span><span>ш</span><span>щ</span><span>з</span><span>х</span></div><div><span>ф</span><span>ы</span><span>в</span><span>а</span><span>п</span><span>р</span><span>о</span><span>л</span><span>д</span><span>ж</span><span>э</span></div><div><span>я</span><span>ч</span><span>с</span><span>м</span><span>и</span><span>т</span><span>ь</span><span>б</span><span>ю</span></div><div><span class="space"></span></div></div>
+            </div>
+          </div>
+          <div class="app-body">
+            <span class="mono" data-en="Android · Kotlin · on-device LM · closed testing">Android · Kotlin · своя нейросеть · закрытый тест</span>
+            <h3><a href="https://nightwelf.github.io/shepot/" target="_blank" rel="noopener">Shepot</a></h3>
+            <p class="desc" data-en="An AI keyboard: my own 24M-parameter language model suggests the word that fits the whole phrase, right on the phone. The app has no INTERNET permission at all.">AI-клавиатура: собственная языковая модель на 24 млн параметров подсказывает слово по смыслу всей фразы прямо на телефоне. У приложения нет даже разрешения на интернет.</p>
+            <ul>
+              <li data-en="Trained a transformer (Llama architecture, GPT-2 tokenizer) in PyTorch, quantized to int8 — 24 MB in the APK">Обучил трансформер (архитектура Llama, токенизатор GPT-2) на PyTorch, квантовал в int8 — 24 МБ в APK</li>
+              <li data-en="Inference in Kotlin and C via JNI: int8 matmul on NEON SDOT, KV cache reuse; keystrokes never wait for the model">Инференс на Kotlin и C через JNI: int8-умножение на NEON SDOT, переиспользование KV-кэша; нажатие не ждёт модель</li>
+              <li data-en="InputMethodService with no dependencies: swipe typing, autocorrect confirmed by the model, cursor control on the space bar">InputMethodService без зависимостей: ввод скольжением, автозамена с проверкой моделью, курсор пробелом</li>
+            </ul>
+            <span class="app-link" data-href="nightwelf.github.io/shepot"><span data-en="Project site">Сайт проекта</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+          </div>
+        </article>
+
+        <article class="app app-livink" data-reveal>
+          <div class="viz viz-livink" aria-hidden="true">
+            <svg class="puppet" viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <g class="body">
+                <circle cx="100" cy="50" r="26"/>
+                <path d="M90 46h.1M110 46h.1M90 60q10 8 20 0"/>
+                <path d="M100 76v70M100 146l-22 52M100 146l22 52"/>
+                <path class="arm-l" d="M82 92l-34 30"/>
+                <path class="arm-r" d="M118 92l34 30"/>
+                <path d="M82 92h36"/>
+                <circle class="joint" stroke="none" cx="82" cy="92" r="5"/><circle class="joint" stroke="none" cx="118" cy="92" r="5"/><circle class="joint" stroke="none" cx="100" cy="146" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="app-body">
+            <span class="mono" data-en="Flutter · Rust · OpenCV · closed testing">Flutter · Rust · OpenCV · закрытый тест</span>
+            <h3><a href="https://nightwelf.github.io/livink/" target="_blank" rel="noopener" data-en="Ozhivilka">Оживилка</a></h3>
+            <p class="desc" data-en="A child draws a stick figure on paper, takes a photo — and a minute later it waves, dances and repeats moves in front of the camera. Fully offline: drawings and camera frames never leave the phone.">Ребёнок рисует человечка на бумаге, фотографирует — и через минуту герой машет, танцует и повторяет движения перед камерой. Полностью офлайн: рисунки и кадры камеры не покидают телефон.</p>
+            <ul>
+              <li data-en="OpenCV in an isolate: finds the sheet, straightens it, cuts out the figure">OpenCV в изоляте: находит лист, выравнивает его и вырезает героя</li>
+              <li data-en="Rust core: Delaunay triangulation, skinning weights, IK, spring physics; allocation-free frame via a dart:ffi leaf call">Rust-ядро: триангуляция Делоне, веса скиннинга, IK, пружинная физика; кадр без аллокаций через leaf-вызов dart:ffi</li>
+              <li data-en="Canvas.drawVertices, ≤ 6 ms per frame with 6 figures; your own moves recorded via ML Kit Pose">Canvas.drawVertices, кадр ≤ 6 мс на 6 героях; запись своих движений через ML Kit Pose</li>
+            </ul>
+            <span class="app-link" data-href="nightwelf.github.io/livink"><span data-en="Project site">Сайт проекта</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+          </div>
+        </article>
+
+        <article class="app app-dropoly" data-reveal style="--d:100ms">
           <div class="viz viz-dropoly" aria-hidden="true">
             <div class="board">
               <span class="tile t2" style="grid-area:5/1">2</span>
@@ -1355,21 +1395,23 @@
       </div>
 
       <div class="stack-grid">
-        <div class="stack-card" data-reveal>
-          <h3 data-en="Flutter and Android">Flutter и Android</h3>
-          <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>provider</li><li>RxDart</li><li>freezed</li><li>get_it</li><li>go_router</li><li>auto_route</li><li>Drift</li><li>SQLite</li><li>flutter_quill</li><li>Flutter Web</li><li>Flutter Desktop</li><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Room</li><li>Rust</li><li>flutter_rust_bridge</li><li>dart:ffi</li><li>OpenCV</li></ul>
+        <div class="stack-card stack-main" data-reveal>
+          <h3>Flutter</h3>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>provider</li><li>RxDart</li><li>freezed</li><li>get_it</li><li>go_router</li><li>auto_route</li><li>Drift</li><li>SQLite</li><li>flutter_quill</li><li>Flutter Web</li><li>Flutter Desktop</li></ul>
+          <h3 data-en="Android and native">Android и нативное</h3>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Room</li><li>Rust</li><li>flutter_rust_bridge</li><li>dart:ffi</li><li>OpenCV</li></ul>
         </div>
-        <div class="stack-card" data-reveal style="--d:80ms">
+        <div class="stack-card stack-wide" data-reveal style="--d:80ms">
           <h3 data-en="Networking and data">Связь и данные</h3>
           <ul class="tags"><li>WebRTC</li><li>SIP</li><li>LiveKit</li><li>Jitsi</li><li>Asterisk</li><li>Centrifugo</li><li>Matrix</li><li>GraphQL</li><li>Dio</li><li>Firebase</li></ul>
         </div>
         <div class="stack-card" data-reveal style="--d:160ms">
           <h3 data-en="Backend and infrastructure">Backend и инфраструктура</h3>
-          <ul class="tags"><li>Node.js</li><li>Go</li><li>C#</li><li>MySQL</li><li>MSSQL</li><li>Redis</li><li>Docker</li><li>Linux</li></ul>
+          <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Node.js</li><li>C#</li><li>MySQL</li><li>MSSQL</li><li>Redis</li><li>Docker</li><li>Linux</li></ul>
         </div>
         <div class="stack-card" data-reveal style="--d:240ms">
           <h3 data-en="Web, design, AI">Web, дизайн, AI</h3>
-          <ul class="tags"><li>Vue.js</li><li>Vuetify</li><li>Leaflet</li><li>Figma</li><li>Git</li><li class="ai">Claude Code</li><li class="ai">Cursor</li></ul>
+          <ul class="tags"><li>Vue.js</li><li>Vuetify</li><li>Leaflet</li><li>Figma</li><li>Git</li><li>PyTorch</li><li class="ai">Claude Code</li><li class="ai">Cursor</li></ul>
         </div>
       </div>
     </div>

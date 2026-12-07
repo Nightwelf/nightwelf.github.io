@@ -41,17 +41,18 @@
 ### Личные проекты
 
 - [Dropoly](https://nightwelf.github.io/dropoly/index.html) — мобильная головоломка в жанре number merge drop (Google Play, RuStore)
-- [Оживилка](https://nightwelf.github.io/livink/) (готовится к публикации) — детский рисунок человечка оживает на экране: Flutter, OpenCV, ядро анимации на Rust, полностью офлайн
+- [Оживилка](https://nightwelf.github.io/livink/) (закрытый тест) — детский рисунок человечка оживает на экране: Flutter, OpenCV, ядро анимации на Rust, полностью офлайн
 - [Вахтёр](https://nightwelf.github.io/vakhter/) (закрытый тест) — блокировщик спам-звонков для Android на Kotlin, работает без интернета
-- [Fonic](https://nightwelf.github.io/fonic/) (закрытый тест) — диктофон для Android с офлайн-распознаванием речи
+- [Shepot](https://nightwelf.github.io/shepot/) (закрытый тест) — AI-клавиатура для Android на Kotlin с собственной нейросетью на устройстве, работает без интернета
+- [Fonic](https://nightwelf.github.io/fonic/) — диктофон для Android с офлайн-распознаванием речи (RuStore)
 - [Kept](https://nightwelf.github.io/kept/) — воспоминания из фото на телефоне, весь анализ на устройстве (RuStore)
 
 ### Технологии
 
 - **Flutter и Android:** Flutter, Dart, BLoC, provider, RxDart, freezed, get_it, go_router, auto_route, Drift, SQLite, flutter_quill, Flutter Web, Flutter Desktop, Kotlin, Jetpack Compose, Hilt, Room, Rust, flutter_rust_bridge, dart:ffi, OpenCV
 - **Связь и данные:** WebRTC, SIP, LiveKit, Jitsi, Asterisk, Centrifugo, Matrix, GraphQL, Dio, Firebase
-- **Backend и инфраструктура:** Node.js, Go, C#, MySQL, MSSQL, Redis, Docker, Linux
-- **Web, дизайн, AI:** Vue.js, Vuetify, Leaflet, Figma, Git, Claude Code, Cursor
+- **Backend и инфраструктура:** Go, PostgreSQL, Node.js, C#, MySQL, MSSQL, Redis, Docker, Linux
+- **Web, дизайн, AI:** Vue.js, Vuetify, Leaflet, Figma, Git, PyTorch, Claude Code, Cursor
 
 ---
 
@@ -60,9 +61,10 @@
 ### Август 2026 - н.в. — Flutter / Android Developer (самостоятельно), собственные проекты
 
 - Dropoly — головоломка на Flutter, опубликована в Google Play и RuStore
-- Оживилка — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; готовится к публикации
-- Вахтёр — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет
-- Fonic — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; в закрытом тесте
+- Оживилка — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; в закрытом тесте
+- Вахтёр — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет; в закрытом тесте
+- Shepot — AI-клавиатура на нативном Kotlin: собственная языковая модель (24 млн параметров, int8) обучена на PyTorch и работает на телефоне через JNI/NEON, ввод скольжением; без доступа в интернет; в закрытом тесте
+- Fonic — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; опубликован в RuStore
 - Kept — подборки воспоминаний из галереи без облака: ML Kit, группировка лиц на устройстве, фоновая индексация на зарядке; опубликовано в RuStore
 
 ### Апрель 2025 - июль 2026 — Senior Flutter Developer, САТЕЛ
@@ -124,7 +126,7 @@
 - Прокачка: монеты и опыт открывают скины плиток, аватары, темы интерфейса; система достижений за каскады
 - Полностью офлайн, без аккаунтов — прогресс, монеты и рекорды хранятся на устройстве
 
-### Оживилка — детский рисунок оживает на экране (готовится к публикации)
+### Оживилка — детский рисунок оживает на экране (закрытый тест)
 
 [Сайт проекта](https://nightwelf.github.io/livink/)
 
@@ -147,9 +149,20 @@
 - Режимы «сбросить» и «заглушить», журнал сброшенных звонков, проверка номера «что будет, если он позвонит»
 - Нативный Kotlin: Jetpack Compose, MVI, Hilt, Room, DataStore; логика решения покрыта unit-тестами
 
-### Fonic — диктофон с офлайн-распознаванием речи (закрытый тест)
+### Shepot — AI-клавиатура для Android (закрытый тест)
 
-[Сайт проекта](https://nightwelf.github.io/fonic/)
+[Сайт проекта](https://nightwelf.github.io/shepot/)
+
+- Подсказывает слово по смыслу всей фразы: собственная языковая модель на 24 млн параметров работает прямо на телефоне
+- Обучил трансформер (архитектура Llama, токенизатор GPT-2) на PyTorch, квантовал в int8 — 24 МБ в APK; эталонный тест сверяет инференс на телефоне с PyTorch
+- Инференс на Kotlin и C через JNI: int8-умножение на NEON SDOT, переиспользование KV-кэша; нажатие клавиши никогда не ждёт модель
+- Автозамена опечаток с подтверждением моделью, ввод скольжением (свой декодер траектории), курсор пробелом, «Мой словарь»
+- Полностью офлайн: у приложения нет разрешения на интернет, в полях паролей текст не читается и ничего не запоминается
+- Нативный Kotlin: InputMethodService, интерфейс собран в коде, из зависимостей только coroutines; логика ввода покрыта JVM-тестами
+
+### Fonic — диктофон с офлайн-распознаванием речи
+
+[Сайт проекта](https://nightwelf.github.io/fonic/) · [RuStore](https://www.rustore.ru/catalog/app/ru.nightwelf.fonic)
 
 - Запись, расшифровка и поиск работают полностью без сети: whisper.cpp (`whisper_ggml`) в изоляте, выбор модели на каждую запись
 - Запись в foreground service с паузой из нотификации, Quick Settings Tile, восстановление записи после убийства процесса системой
