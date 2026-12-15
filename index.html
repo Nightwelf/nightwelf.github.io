@@ -803,7 +803,9 @@
   .stack-card .tags { margin: 0; }
   .stack-card .tags li { font-size: 0.78rem; padding: 5px 12px; color: var(--ink); transition: background-color .3s var(--ease), border-color .3s var(--ease); }
   .stack-card .tags li:hover { background: var(--accent-soft); border-color: var(--accent); }
-  .stack-card .tags li.ai { border-color: var(--accent); color: var(--accent); }
+  .stack-ai { grid-column: 1 / -1; background: var(--accent-soft); border-color: var(--accent); }
+  .stack-ai h3 { font-size: 1rem; color: var(--accent); }
+  .stack-ai .tags li { background: var(--surface); }
 
   /* ---------- About ---------- */
   .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); }
@@ -1395,6 +1397,10 @@
       </div>
 
       <div class="stack-grid">
+        <div class="stack-card stack-ai" data-reveal>
+          <h3>AI</h3>
+          <ul class="tags"><li>OpenAI Codex</li><li>Claude Code</li><li>Cursor</li><li>LM Studio</li><li>PyTorch</li></ul>
+        </div>
         <div class="stack-card stack-main" data-reveal>
           <h3>Flutter</h3>
           <ul class="tags"><li>Flutter</li><li>Dart</li><li>BLoC</li><li>provider</li><li>RxDart</li><li>freezed</li><li>get_it</li><li>go_router</li><li>auto_route</li><li>Drift</li><li>SQLite</li><li>flutter_quill</li><li>Flutter Web</li><li>Flutter Desktop</li></ul>
@@ -1410,8 +1416,8 @@
           <ul class="tags"><li>Go</li><li>PostgreSQL</li><li>Node.js</li><li>C#</li><li>MySQL</li><li>MSSQL</li><li>Redis</li><li>Docker</li><li>Linux</li></ul>
         </div>
         <div class="stack-card" data-reveal style="--d:240ms">
-          <h3 data-en="Web, design, AI">Web, дизайн, AI</h3>
-          <ul class="tags"><li>Vue.js</li><li>Vuetify</li><li>Leaflet</li><li>Figma</li><li>Git</li><li>PyTorch</li><li class="ai">Claude Code</li><li class="ai">Cursor</li></ul>
+          <h3 data-en="Web and design">Web, дизайн</h3>
+          <ul class="tags"><li>Vue.js</li><li>Vuetify</li><li>Leaflet</li><li>Figma</li><li>Git</li></ul>
         </div>
       </div>
     </div>
@@ -1427,7 +1433,8 @@
       <div class="about">
         <div class="about-text" data-reveal>
           <p data-en="At DLGroup I was the tech lead: I started the project solo, chose the architecture and the communication stack (compared Matrix, Centrifugo, LiveKit, Jitsi, Asterisk), grew the team to &lt;em&gt;8 people&lt;/em&gt;, ran &lt;em&gt;200+ technical interviews&lt;/em&gt;, set up code review and standards.">В DLGroup был техлидом: начинал проект один, выбрал архитектуру и стек связи (сравнивал Matrix, Centrifugo, LiveKit, Jitsi, Asterisk), вырастил команду до <em>8 человек</em>, провёл <em>200+ технических собеседований</em>, выстроил code review и стандарты.</p>
-          <p data-en="I write modular code: features in &lt;em&gt;isolated packages&lt;/em&gt;, state managed with BLoC. I maintain 5 open-source packages on pub.dev. I have backend experience (Node.js, Go, SQL), so I can build the API for an app myself. I actively use Claude Code and Cursor.">Пишу модульно: фичи в <em>изолированных пакетах</em>, состояние на BLoC. 5 своих open source пакетов на pub.dev. Есть бэкенд-опыт (Node.js, Go, SQL), так что могу сам сделать API для приложения. В работе активно использую Claude Code и Cursor.</p>
+          <p data-en="I write modular code: features in &lt;em&gt;isolated packages&lt;/em&gt;, state managed with BLoC. I maintain 5 open-source packages on pub.dev. I built a Node.js API for a corporate mobile app. I also worked with Go and SQL.">Пишу модульно: фичи в <em>изолированных пакетах</em>, состояние на BLoC. 5 своих open source пакетов на pub.dev. Разработал API на Node.js для корпоративного мобильного приложения. Работал с Go и SQL.</p>
+          <p data-en="I use OpenAI Codex, Claude Code, and Cursor. I connected JetBrains IDEs to local models served by LM Studio.">Использую OpenAI Codex, Claude Code и Cursor. Подключил IDE JetBrains к локальным моделям в LM Studio.</p>
         </div>
         <dl class="facts" data-reveal style="--d:120ms">
           <div><dt data-en="City">Город</dt><dd data-en="Yekaterinburg">Екатеринбург</dd></div>

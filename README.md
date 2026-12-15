@@ -24,7 +24,9 @@
 
 В DLGroup был техлидом: начинал проект один, выбрал архитектуру и стек связи (сравнивал Matrix, Centrifugo, LiveKit, Jitsi, Asterisk), вырастил команду до 8 человек, провёл 200+ технических собеседований, выстроил code review и стандарты.
 
-Пишу модульно: фичи в изолированных пакетах, состояние на BLoC. 5 своих open source пакетов на pub.dev. Есть бэкенд-опыт (Node.js, Go, SQL), так что могу сам сделать API для приложения. В работе активно использую Claude Code и Cursor.
+Пишу модульно: фичи в изолированных пакетах, состояние на BLoC. 5 своих open source пакетов на pub.dev. Разработал API на Node.js для корпоративного мобильного приложения. Работал с Go и SQL.
+
+Использую OpenAI Codex, Claude Code и Cursor. Подключил IDE JetBrains к локальным моделям в LM Studio.
 
 ### Образование
 
@@ -49,10 +51,11 @@
 
 ### Технологии
 
+- **AI:** OpenAI Codex, Claude Code, Cursor, LM Studio, PyTorch
 - **Flutter и Android:** Flutter, Dart, BLoC, provider, RxDart, freezed, get_it, go_router, auto_route, Drift, SQLite, flutter_quill, Flutter Web, Flutter Desktop, Kotlin, Jetpack Compose, Hilt, Room, Rust, flutter_rust_bridge, dart:ffi, OpenCV
 - **Связь и данные:** WebRTC, SIP, LiveKit, Jitsi, Asterisk, Centrifugo, Matrix, GraphQL, Dio, Firebase
 - **Backend и инфраструктура:** Go, PostgreSQL, Node.js, C#, MySQL, MSSQL, Redis, Docker, Linux
-- **Web, дизайн, AI:** Vue.js, Vuetify, Leaflet, Figma, Git, PyTorch, Claude Code, Cursor
+- **Web, дизайн:** Vue.js, Vuetify, Leaflet, Figma, Git
 
 ---
 
