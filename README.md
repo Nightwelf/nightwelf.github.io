@@ -1,6 +1,6 @@
 # Берняев Павел Олегович
 
-**Senior Flutter Developer / Tech Lead**
+**Senior Flutter / Go Developer**
 
 - Статус: открыт к предложениям
 - Занятость: полная, удалённо или офис
@@ -9,6 +9,7 @@
 - Telegram: [@nightwelf](https://t.me/nightwelf)
 - LinkedIn: [linkedin.com/in/pavelbernyaev](https://www.linkedin.com/in/pavelbernyaev/)
 - GitHub: [github.com/Nightwelf](https://github.com/Nightwelf)
+- Сайт: [nightwelf.github.io](https://nightwelf.github.io/)
 - Резюме: [PDF](resume.pdf)
 
 ## Личная информация
@@ -24,7 +25,7 @@
 
 В DLGroup был техлидом: начинал проект один, выбрал архитектуру и стек связи (сравнивал Matrix, Centrifugo, LiveKit, Jitsi, Asterisk), вырастил команду до 8 человек, провёл 200+ технических собеседований, выстроил code review и стандарты.
 
-Пишу модульно: фичи в изолированных пакетах, состояние на BLoC. 5 своих open source пакетов на pub.dev. Сейчас углублённо изучаю Go. Разрабатывал API на Node.js и работал с SQL.
+Пишу модульно: фичи в изолированных пакетах, состояние на BLoC. 5 своих open source пакетов на pub.dev. В своих проектах весь бэкенд пишу на Go. Разрабатывал API на Node.js и работал с SQL.
 
 Использую OpenAI Codex, Claude Code и Cursor. Подключил IDE JetBrains к локальным моделям в LM Studio.
 
@@ -32,7 +33,12 @@
 
 Уральский федеральный университет имени первого Президента России Б.Н. Ельцина, Радиотехнический факультет, 230100 Информатика и вычислительная техника (магистр)
 
-### Опубликованные пакеты (pub.dev)
+### Open source
+
+- [cache](https://github.com/Nightwelf/cache) — библиотека кэширования на Go
+
+Пакеты на pub.dev
+
 
 - multilevel_navigator
 - chat_message_composer
@@ -42,9 +48,10 @@
 
 ### Личные проекты
 
+- [cache](https://nightwelf.github.io/cache/) — потокобезопасный LRU-кэш на Go с TTL и шардированием
 - [Dropoly](https://nightwelf.github.io/dropoly/index.html) — мобильная головоломка в жанре number merge drop (Google Play, RuStore)
 - [Оживилка](https://nightwelf.github.io/livink/) (закрытый тест) — детский рисунок человечка оживает на экране: Flutter, OpenCV, ядро анимации на Rust, полностью офлайн
-- [Вахтёр](https://nightwelf.github.io/vakhter/) (закрытый тест) — блокировщик спам-звонков для Android на Kotlin, работает без интернета
+- [Вахтёр](https://nightwelf.github.io/vakhter/) ([RuStore](https://www.rustore.ru/catalog/app/ru.nightwelf.vakhter)) — блокировщик спам-звонков для Android на Kotlin, работает без интернета
 - [Shepot](https://nightwelf.github.io/shepot/) (закрытый тест) — AI-клавиатура для Android на Kotlin с собственной нейросетью на устройстве, работает без интернета
 - [Fonic](https://nightwelf.github.io/fonic/) — диктофон для Android с офлайн-распознаванием речи (RuStore)
 - [Kept](https://nightwelf.github.io/kept/) — воспоминания из фото на телефоне, весь анализ на устройстве (RuStore)
@@ -61,24 +68,29 @@
 
 ## Опыт работы
 
-### Август 2026 - н.в. — Flutter / Android Developer (самостоятельно), собственные проекты
+### Август 2026 - н.в. — Go / Flutter / Android Developer (самостоятельно), собственные проекты
 
+- cache — потокобезопасный LRU-кэш на Go с TTL и шардированием
 - Dropoly — головоломка на Flutter, опубликована в Google Play и RuStore
 - Оживилка — детский рисунок оживает на экране: OpenCV в изоляте вырезает героя с фото, триангуляция и скиннинг в Rust-ядре (flutter_rust_bridge + leaf-вызов dart:ffi без аллокаций в кадре), рендер через Canvas.drawVertices, повтор движений с камеры через ML Kit Pose; в закрытом тесте
-- Вахтёр — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет; в закрытом тесте
+- Вахтёр — блокировщик спам-звонков на нативном Kotlin: CallScreeningService, Jetpack Compose, MVI, Hilt, Room; работает без доступа в интернет, опубликован в RuStore
 - Shepot — AI-клавиатура на нативном Kotlin: собственная языковая модель (24 млн параметров, int8) обучена на PyTorch и работает на телефоне через JNI/NEON, ввод скольжением; без доступа в интернет; в закрытом тесте
 - Fonic — офлайн-диктофон с распознаванием речи на устройстве: whisper.cpp в изоляте, запись в foreground service, полнотекстовый поиск на FTS5; опубликован в RuStore
 - Kept — подборки воспоминаний из галереи без облака: ML Kit, группировка лиц на устройстве, фоновая индексация на зарядке; опубликовано в RuStore
 
-### Апрель 2025 - июль 2026 — Senior Flutter Developer, САТЕЛ
+**Стек:** Go, Flutter, Dart, BLoC, go_router, Drift, SQLite FTS5, Kotlin, Jetpack Compose, MVI, Hilt, Room, Rust, flutter_rust_bridge, dart:ffi, C, JNI, NEON, OpenCV, ML Kit, PyTorch, whisper.cpp
+
+### Апрель 2025 - июль 2026 — Senior Flutter / Go Developer, САТЕЛ
 
 **Проект: UC — корпоративный мессенджер: чаты, аудио/видеозвонки WebRTC/SIP, статусы присутствия**
+- проводил ревью кода на Go
+- разрабатывал отдельные эндпоинты API
 - переписал архитектуру звонков (WebRTC/SIP) и снизил потребление ресурсов в звонке примерно на 30% по CPU, на 30% по памяти и на 20% по расходу батареи
 - спроектировал и разработал чаты с нуля на Centrifugo: личные и групповые, онлайн-статусы пользователей в реальном времени
 - сделал адаптивную сетку видеозвонка: раскладка подстраивается под число участников и размер экрана, от телефона до десктопа
 - вынес чаты и звонки в собственные пакеты; около 80% кода пакетов написал с AI-ассистентами, а архитектуру, ревью и отладку вёл сам
 
-**Стек:** BLoC, Clean Architecture, go_router, WebRTC, SIP, Centrifugo, Matrix, Firebase, Dio, RxDart
+**Стек:** Go, BLoC, Clean Architecture, go_router, WebRTC, SIP, Centrifugo, Matrix, Firebase, Dio, RxDart
 
 ### Декабрь 2024 - март 2025 — Senior Flutter Developer, М.Видео-Эльдорадо
 
@@ -121,7 +133,7 @@
 
 ### Dropoly — мобильная головоломка number merge drop
 
-[Сайт проекта](https://nightwelf.github.io/dropoly/index.html) · Google Play · RuStore
+[Сайт проекта](https://nightwelf.github.io/dropoly/index.html) · Google Play · [RuStore](https://www.rustore.ru/catalog/app/ru.nightwelf.dropoly.dropoly)
 
 - Казуальная игра в жанре number merge drop: тап по колонке роняет плитку, слияние с соседями того же номинала запускает каскад с множителем очков
 - 4 режима сложности (Easy/Normal/Hard/Expert) — видимость следующей плитки, частота бомб, условие проигрыша и максимальный номинал плитки
@@ -141,9 +153,9 @@
 - Запись своих движений с камеры через ML Kit Pose: на диск попадают только углы костей, видео не сохраняется
 - Полностью офлайн, без аккаунтов, рекламы и аналитики; BLoC, Drift, фичи и пайплайн разнесены по 7 собственным пакетам
 
-### Вахтёр — блокировщик спам-звонков для Android (закрытый тест)
+### Вахтёр — блокировщик спам-звонков для Android
 
-[Сайт проекта](https://nightwelf.github.io/vakhter/)
+[Сайт проекта](https://nightwelf.github.io/vakhter/) · [RuStore](https://www.rustore.ru/catalog/app/ru.nightwelf.vakhter)
 
 - Сбрасывает звонки с номеров, которых нет ни в контактах, ни в белом списке; скрытые номера — по отдельному переключателю
 - Полностью офлайн: у приложения нет разрешения на интернет, номера и журнал не покидают телефон
@@ -176,7 +188,7 @@
 
 ### Kept — воспоминания из фото на телефоне
 
-[Сайт проекта](https://nightwelf.github.io/kept/) · RuStore
+[Сайт проекта](https://nightwelf.github.io/kept/) · [RuStore](https://www.rustore.ru/catalog/app/ru.nightwelf.kept)
 
 - Каждое утро — подборка из галереи: «в этот день», поездки, лучшее за месяц, праздники, воспоминания в лицах
 - Весь анализ на устройстве (ML Kit): отбор резких кадров с лицами и улыбками, отсев дублей серийной съёмки, скриншотов и документов
@@ -187,7 +199,15 @@
 
 ---
 
-## Опубликованные пакеты
+## Open source
+
+### cache — библиотека кэширования на Go
+
+[Сайт проекта](https://nightwelf.github.io/cache/) · [GitHub](https://github.com/Nightwelf/cache)
+
+Потокобезопасный LRU-кэш на Go с TTL и шардированием.
+
+## Пакеты на pub.dev
 
 Независимо от основной работы разрабатываю и поддерживаю несколько собственных Flutter-пакетов, которые использую в том числе в рабочих проектах:
 
